@@ -1,0 +1,5 @@
+date,location,category,value,unit
+2026-01-01,School garden,rainfall,12.5,mm
+2026-01-02,School garden,rainfall,8.0,mm
+2026-01-01,Classroom,temperature,25.0,C
+2026-01-02,Classroom,temperature,26.5,C
