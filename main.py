@@ -3,24 +3,23 @@ import matplotlib.pyplot as plt
 
 data = pd.read_csv("data/observations.csv")
 
-print("ENVIRONMENTAL OBSERVATIONS")
-print(data.head())
+# Select rainfall records using Boolean indexing.
+rainfall = data[data["category"] == "rainfall"]
 
-print("\nAVERAGE VALUE")
-print(data["value"].mean())
+print("RAINFALL RECORDS")
+print(rainfall)
 
-print("\nHIGHEST VALUE")
-print(data["value"].max())
+if len(rainfall) > 0:
+    print("Average rainfall:", rainfall["value"].mean())
+    print("Highest rainfall:", rainfall["value"].max())
+    print("Lowest rainfall:", rainfall["value"].min())
 
-print("\nLOWEST VALUE")
-print(data["value"].min())
-
-plt.plot(data["date"], data["value"], label="Observation")
-plt.title("Environmental Observations")
-plt.xlabel("Date")
-plt.ylabel("Recorded Value")
-plt.legend()
-plt.show()
+    plt.plot(rainfall["date"], rainfall["value"], label="Rainfall")
+    plt.title("Rainfall Observations")
+    plt.xlabel("Date")
+    plt.ylabel("Rainfall in mm")
+    plt.legend()
+    plt.show()
 
 data.to_csv("environment_report.csv", index=False)
-print("\nReport saved in environment_report.csv")
+print("Report saved in environment_report.csv")
